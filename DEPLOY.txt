@@ -1,0 +1,13 @@
+Cloudflare Worker deployment
+
+This folder contains the full app and its Apple music-search API.
+
+1. Put the contents of this folder at the root of a Git repository.
+2. In Cloudflare, connect the repository as a Worker and set the deploy command
+   to: npx wrangler deploy
+3. Keep the Worker name "ocaso" to update ocaso.wenzhinian8.workers.dev.
+4. Open the Worker URL itself to use the app. The API check is:
+   /api/music-search?term=Adele%20Hello&country=US
+
+The app also supports the existing GitHub Pages origin by calling this Worker
+with CORS restricted to https://wenzhinian8-rgb.github.io.
