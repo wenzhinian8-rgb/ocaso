@@ -1,13 +1,20 @@
 Cloudflare Worker deployment
 
-This folder contains the full app and its Apple music-search API.
+This folder contains the full app and the Apple music-search API. The app uses
+JSONP to reach the Worker from the existing GitHub Pages domain, avoiding
+cross-origin fetch restrictions in iOS Safari and Home Screen web apps.
+
+Recommended: serve the app and API from this Worker.
 
 1. Put the contents of this folder at the root of a Git repository.
-2. In Cloudflare, connect the repository as a Worker and set the deploy command
-   to: npx wrangler deploy
-3. Keep the Worker name "ocaso" to update ocaso.wenzhinian8.workers.dev.
-4. Open the Worker URL itself to use the app. The API check is:
+2. In Cloudflare Workers Builds, connect the repository and set the deploy
+   command to: npx wrangler deploy
+3. Keep the Worker name "ocaso" so it updates
+   https://ocaso.wenzhinian8.workers.dev/.
+4. Open that Worker URL to use the app. The API check is:
    /api/music-search?term=Adele%20Hello&country=US
 
-The app also supports the existing GitHub Pages origin by calling this Worker
-with CORS restricted to https://wenzhinian8-rgb.github.io.
+To keep using GitHub Pages, first deploy this Worker update so it accepts the
+JSONP callback, then publish public/index.html from this folder as the GitHub
+Pages index.html. The app calls the Worker at
+https://ocaso.wenzhinian8.workers.dev/api/music-search.
